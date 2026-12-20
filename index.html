@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devis Euroluxe</title>
+<meta name="claude:search" content="Calculateur de devis mobile pour menuiserie PVC : fenêtres ouvrantes, portes-balcon, fenêtres coulissantes, impostes et portes. On choisit la catégorie, on saisit hauteur et largeur, le type de verre et la quantité, on ajoute des accessoires, et le total en dinars se calcule. Le devis s’envoie sur WhatsApp, se partage ou se copie en texte. Interface simple en cartes bleu marine.">
+<meta name="theme-color" content="#1f3864">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Devis">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3864'/%3E%3Cg fill='none' stroke='white' stroke-width='5'%3E%3Crect x='15' y='13' width='34' height='38' rx='2'/%3E%3Cpath d='M32 13v38M15 32h34'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#6b7280;--pri:#1f3864;--on:#fff;--pri2:#e8eefb;--bd:#d8dee9;--err:#c0392b;--warn:#b26a00;--wa:#168045;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2130;--tx:#eef1f6;--mut:#9aa4b5;--pri:#7aa2ff;--on:#0b1220;--pri2:#22304d;--bd:#2c3649;--err:#ff7b6b;--warn:#ffb648;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2130;--tx:#eef1f6;--mut:#9aa4b5;--pri:#7aa2ff;--on:#0b1220;--pri2:#22304d;--bd:#2c3649;--err:#ff7b6b;--warn:#ffb648;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:12px 12px 40px;max-width:560px;margin-inline:auto}
+h1{font-size:19px;margin:6px 2px 10px;color:var(--pri)}h2{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+button{touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 45%;padding:11px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+.chip.on{background:var(--pri);color:var(--on);border-color:var(--pri);font-weight:600}
+.chip.sm{flex:0 1 auto;padding:7px 10px;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:48px;height:48px;font-size:24px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.qty input{text-align:center;width:80px}
+.res{margin-top:14px;padding:12px;border-radius:12px;background:var(--pri2);text-align:center}
+.res .m{color:var(--mut);font-size:13px;min-height:17px}.res .p{font-size:28px;font-weight:700;color:var(--pri)}.res .e{color:var(--err);font-weight:600}
+.w{color:var(--warn);font-size:13px;font-weight:600}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--pri);color:var(--on);font:inherit;font-size:17px;font-weight:600;margin-top:12px;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.4}.btn.s{background:var(--pri2);color:var(--pri);margin:0}
+.btn.wa{background:var(--wa);color:#fff}.btn.danger{background:var(--err);color:#fff}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--bd)}.it:first-of-type{border-top:0}
+.it .t{flex:1;font-size:14px}.it .t small{color:var(--mut);display:block}.it b{white-space:nowrap}.it .w{display:block;font-size:12px}
+.x{border:0;background:none;color:var(--err);font-size:20px;padding:0 4px;min-width:32px;min-height:32px}
+.ed{border:0;background:none;color:var(--pri);font-size:18px;padding:0 4px;min-width:32px;min-height:32px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-top:12px;border-top:2px solid var(--pri);margin-top:6px}
+.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1;padding:12px 6px}
+.emp{color:var(--mut);text-align:center;padding:8px;min-height:1em}[hidden]{display:none!important}
+.ok{color:var(--wa);font-weight:600}
+.ac{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--bd)}.ac:first-child{border-top:0}
+.ac input[type=checkbox]{width:24px;height:24px;flex:none}
+.ac .n{flex:1;font-size:14px}.ac .n small{display:block;color:var(--mut)}
+.ac input.aq{width:64px;padding:8px;text-align:center;font-size:16px}
+.ck{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--tx)}.ck input{width:22px;height:22px;flex:none}
+.ck.sr{font-size:16px;font-weight:600;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}.ck.sr small{color:var(--mut);font-weight:400;font-size:13px}
+details summary{font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" ▾";color:var(--mut)}details[open] summary::after{content:" ▴"}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}.hint.bad{color:var(--err);font-weight:600}
+#nojs{background:#b26a00;color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;font-size:15px;line-height:1.45}
+#errb{background:var(--err);color:#fff;padding:12px;border-radius:12px;margin-bottom:12px;font-size:14px}
+#errb button{margin-top:8px;padding:8px 12px;border:0;border-radius:8px;font:inherit;font-weight:600}
+.dlg{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.dlg .box{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:16px;width:100%;max-width:460px;max-height:90vh;overflow:auto}
+.dlg p{margin:0 0 12px;font-size:16px;white-space:pre-line}
+.dlg textarea{display:block;min-height:170px;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px}
+.dlg .acts .btn{margin:0}
+</style></head><body>
+<!-- Visible seulement si le JavaScript est bloqué (aperçu WhatsApp, aperçu iPhone, « HTML Viewer » Android) -->
+<div id="nojs"><b>Cet aperçu ne peut pas faire fonctionner l’application.</b><br>
+Ouvrez le fichier avec <b>Chrome</b> (Android) ou ouvrez le <b>lien web</b> du devis. L’aperçu de WhatsApp et de l’iPhone bloque le JavaScript.
+<div dir="rtl" lang="ar" style="margin-top:8px">هذه المعاينة لا تشغّل التطبيق. افتح الملف بمتصفح Chrome أو افتح رابط التطبيق.</div></div>
+<div id="errb" role="alert" hidden></div>
+<h1>Devis Euroluxe</h1>
+
+<div class="card">
+ <label for="cl" style="margin-top:0">Client (facultatif)</label><input id="cl" placeholder="Nom du client" autocomplete="off">
+ <label for="tel">WhatsApp du client (facultatif)</label><input id="tel" type="tel" inputmode="tel" placeholder="ex. 0550 12 34 56" autocomplete="off">
+ <div class="hint" id="th"></div>
+</div>
+
+<div class="card"><h2>Nouvel article</h2>
+ <label for="cat" style="margin-top:0">Catégorie</label><select id="cat"></select>
+ <div id="bm"><div class="row">
+  <div><label for="h">Hauteur (cm)</label><input id="h" type="text" inputmode="decimal" placeholder="ex. 133" autocomplete="off"></div>
+  <div><label for="w">Largeur (cm)</label><input id="w" type="text" inputmode="decimal" placeholder="ex. 145" autocomplete="off"></div>
+ </div></div>
+ <div id="ba" hidden><label for="des">Article</label><select id="des"></select></div>
+ <div id="bl" hidden><label for="al">Accessoire / service</label><select id="al"></select>
+  <div id="blf" hidden><div class="row">
+   <div><label for="ln">Désignation</label><input id="ln" placeholder="ex. Pose" autocomplete="off"></div>
+   <div><label for="lp">Prix unitaire (DA)</label><input id="lp" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+  </div></div>
+ </div>
+ <div id="bv"><label>Type de verre</label><div class="chips" id="ch"></div></div>
+ <div id="bsr" hidden><label class="ck sr"><input id="sr" type="checkbox"><span>Sans rideau <small id="srh"></small></span></label></div>
+ <label for="q">Quantité</label><div class="qty"><button id="mn" type="button" aria-label="Moins">−</button><input id="q" type="number" inputmode="numeric" value="1" min="1"><button id="pl" type="button" aria-label="Plus">+</button></div>
+ <div id="bacc" hidden><label>Accessoires pour cet article</label><div id="accl"></div></div>
+ <div class="res"><div class="m" id="rm"></div><div class="w" id="rw"></div><div class="p" id="rp">—</div></div>
+ <button class="btn" id="add" type="button" disabled>Ajouter au devis</button>
+ <div class="emp ok" id="nf" aria-live="polite"></div>
+</div>
+
+<div class="card"><h2>Mon devis</h2><div id="lst"></div>
+ <div class="tot"><span>TOTAL</span><span id="tt">0 DA</span></div>
+ <label class="ck"><input id="ro" type="checkbox">Ajouter la mesure du tarif entre parenthèses</label>
+ <a class="btn wa" id="wa" href="https://wa.me/">Envoyer sur WhatsApp</a>
+ <div class="acts"><button class="btn s" id="sh" type="button">Partager</button><button class="btn s" id="cp" type="button">Copier</button><button class="btn s" id="cl2" type="button">Vider</button></div>
+ <div class="emp" id="fb" aria-live="polite"></div>
+</div>
+
+<div class="card"><details id="mg"><summary>Gérer les accessoires</summary>
+ <div class="hint">Les accessoires enregistrés ici apparaissent automatiquement sous les catégories choisies.</div>
+ <label>Suggestions</label><div class="chips" id="sug"></div>
+ <div class="row"><div style="flex:2"><label for="an">Nom</label><input id="an" placeholder="ex. Moustiquaire" autocomplete="off"></div>
+ <div><label for="ap">Prix (DA)</label><input id="ap" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div></div>
+ <label>Valable pour (rien = toutes)</label><div class="chips" id="acs"></div>
+ <button class="btn" id="asv" type="button">Enregistrer l’accessoire</button>
+ <button class="btn s" id="acn" type="button" style="margin-top:8px" hidden>Annuler la modification</button>
+ <div class="emp ok" id="afb" aria-live="polite"></div>
+ <div id="aclst" style="margin-top:4px"></div>
+ <div class="acts"><button class="btn s" id="aex" type="button">Exporter la liste</button><button class="btn s" id="aim" type="button">Importer</button></div>
+</details></div>
+
+<!-- Fenêtre de confirmation intégrée (remplace alert/confirm/prompt, bloqués dans WhatsApp et les navigateurs intégrés) -->
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dm"><div class="box">
+ <p id="dm"></p><textarea id="dt" hidden aria-label="Texte"></textarea>
+ <div class="acts" style="margin-top:12px"><button type="button" class="btn s" id="dno">Annuler</button><button type="button" class="btn" id="dok">OK</button></div>
+</div></div>
+
+<script>
+/* Devis Euroluxe — fonctionne hors ligne, dans le navigateur et dans le navigateur intégré de WhatsApp. */
+(function(){
+"use strict";
+var nj=document.getElementById("nojs");if(nj&&nj.parentNode)nj.parentNode.removeChild(nj);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---- Stockage local : ne plante jamais, même s'il est bloqué ---- */
+const store={
+ get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
+ set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
+ del:k=>{try{localStorage.removeItem(k)}catch(e){}}
+};
+
+/* ---- Bandeau d'erreur ---- */
+function showErr(m){const b=$("#errb");if(!b)return;b.hidden=false;b.innerHTML="Erreur : "+esc(m)+'<br><button type="button" id="rst">Réinitialiser le devis en cours</button>';$("#rst").onclick=()=>{store.del("dv");location.reload()}}
+window.addEventListener("error",e=>{
+ const f=String(e.filename||"").split("#")[0];
+ if(e.message==="Script error."||(f&&f!==location.href.split("#")[0]))return; // erreurs d'extensions ou de scripts injectés : ignorées
+ showErr(e.message||"inconnue");
+});
+
+/* ========================= TARIFS (modifiables ici) =========================
+   m = mesure « Hauteur/Largeur » ; w,h = ses deux dimensions en cm.
+   p = prix dans cet ordre : [sans verre, STOPSOL, TRANSPARENT, DOUBLE VITRAGE STOP SOL, DOUBLE VITRAGE TRANSPARENT]
+   null = non disponible. La mesure retenue est la plus petite dont H+L >= H+L saisis.
+   sr = nom affiché quand « Sans rideau » est coché (la case n'apparaît que pour ces catégories). */
+const SANS_RIDEAU=3000; // DA retirés par pièce quand « Sans rideau » est coché
+const D={
+ cats:[
+  {n:"FENETRE OUVRANTE RIDEAU PLAT",mode:"M",v:true,sr:"FENETRE OUVRANTE SANS RIDEAU"},   // 0
+  {n:"PORTE BALCON RIDEAU PLAT",mode:"M",v:true,sr:"PORTE BALCON SANS RIDEAU"},   // 1
+  {n:"FENETRE COULISSANTE AVEC RIDEAU",mode:"M",v:true,sr:"FENETRE COULISSANTE SANS RIDEAU"},   // 2
+  {n:"IMPOSTES PVC",mode:"M",v:false},   // 3
+  {n:"PORTE EN PVC",mode:"A",v:false}   // 4
+ ],
+ verres:["STOPSOL", "TRANSPARENT", "DOUBLE VITRAGE STOP SOL", "DOUBLE VITRAGE TRANSPARENT"],
+ rows:[
+  // --- FENETRE OUVRANTE RIDEAU PLAT ---
+  {c:0,m:"80/80",w:80,h:80,p:[null,15000,13000,18000,16000]},
+  {c:0,m:"100/80",w:100,h:80,p:[null,17000,15000,20000,18000]},
+  {c:0,m:"100/100",w:100,h:100,p:[null,17000,15000,20000,18000]},
+  {c:0,m:"120/100",w:120,h:100,p:[null,18000,16000,21000,19000]},
+  {c:0,m:"120/120",w:120,h:120,p:[null,19000,17000,22000,20000]},
+  {c:0,m:"140/120",w:140,h:120,p:[null,21000,19000,25000,23000]},
+  {c:0,m:"140/140",w:140,h:140,p:[null,23000,21000,27000,25000]},
+  {c:0,m:"140/160",w:140,h:160,p:[null,25000,23000,29000,26000]},
+  {c:0,m:"160/160",w:160,h:160,p:[null,27000,25000,31000,29000]},
+  // --- PORTE BALCON RIDEAU PLAT ---
+  {c:1,m:"220/100",w:220,h:100,p:[null,26000,25000,29000,28000]},
+  {c:1,m:"220/120",w:220,h:120,p:[null,29000,28000,34000,33000]},
+  {c:1,m:"240/120",w:240,h:120,p:[null,31000,30000,35000,34000]},
+  {c:1,m:"240/140",w:240,h:140,p:[null,33000,32000,36000,36000]},
+  // --- FENETRE COULISSANTE AVEC RIDEAU ---
+  {c:2,m:"80/80",w:80,h:80,p:[null,17000,15000,19000,19000]},
+  {c:2,m:"100/80",w:100,h:80,p:[null,19000,17000,21000,21000]},
+  {c:2,m:"100/100",w:100,h:100,p:[null,19000,17000,21000,21000]},
+  {c:2,m:"120/100",w:120,h:100,p:[null,20000,18000,22000,22000]},
+  {c:2,m:"120/120",w:120,h:120,p:[null,21000,19000,24000,24000]},
+  {c:2,m:"140/120",w:140,h:120,p:[null,23000,21000,27000,27000]},
+  {c:2,m:"140/140",w:140,h:140,p:[null,25000,23000,31000,31000]},
+  {c:2,m:"120/180",w:120,h:180,p:[null,27000,25000,null,null]},
+  {c:2,m:"120/200",w:120,h:200,p:[null,29000,27000,null,null]},
+  {c:2,m:"120/220",w:120,h:220,p:[null,31000,29000,null,null]},
+  {c:2,m:"140/180",w:140,h:180,p:[null,29000,27000,null,null]},
+  {c:2,m:"140/200",w:140,h:200,p:[null,31000,29000,null,null]},
+  {c:2,m:"140/220",w:140,h:220,p:[null,33000,31000,null,null]},
+  // --- IMPOSTES PVC ---
+  {c:3,m:"30/30",w:30,h:30,p:[4500,null,null,null,null]},
+  {c:3,m:"30/40",w:30,h:40,p:[4500,null,null,null,null]},
+  {c:3,m:"30/50",w:30,h:50,p:[4500,null,null,null,null]},
+  {c:3,m:"40/40",w:40,h:40,p:[5000,null,null,null,null]},
+  {c:3,m:"40/50",w:40,h:50,p:[5000,null,null,null,null]},
+  {c:3,m:"40/60",w:40,h:60,p:[5000,null,null,null,null]},
+  {c:3,m:"50/50",w:50,h:50,p:[6000,null,null,null,null]},
+  {c:3,m:"50/60",w:50,h:60,p:[6000,null,null,null,null]},
+  {c:3,m:"60/60",w:60,h:60,p:[6000,null,null,null,null]},
+  {c:3,m:"40/80",w:40,h:80,p:[6000,null,null,null,null]},
+  {c:3,m:"50/80",w:50,h:80,p:[6500,null,null,null,null]},
+  {c:3,m:"40/100",w:40,h:100,p:[7000,null,null,null,null]},
+  {c:3,m:"50/100",w:50,h:100,p:[7000,null,null,null,null]},
+  {c:3,m:"60/100",w:60,h:100,p:[7000,null,null,null,null]},
+  {c:3,m:"50/120",w:50,h:120,p:[8000,null,null,null,null]},
+  {c:3,m:"60/120",w:60,h:120,p:[8000,null,null,null,null]},
+  // --- PORTE EN PVC ---
+  {c:4,m:"Porte Sanitaire 70+80/200",w:0,h:0,p:[12000,null,null,null,null]},
+  {c:4,m:"1/2 photo 70+80/200",w:0,h:0,p:[14000,null,null,null,null]},
+  {c:4,m:"1/4 photo 70+80/200",w:0,h:0,p:[14000,null,null,null,null]},
+  {c:4,m:"PND 200/80",w:0,h:0,p:[15000,null,null,null,null]},
+  {c:4,m:"PND 210/80",w:0,h:0,p:[17000,null,null,null,null]},
+  {c:4,m:"Porte cuisine 210/90",w:0,h:0,p:[17000,null,null,null,null]},
+  {c:4,m:"Porte salon 210/120",w:0,h:0,p:[19500,null,null,null,null]}
+ ]
+};
+const LIB=D.cats.length; // index de la catégorie virtuelle « accessoires seuls »
+const SUG=["Moustiquaire","Volet roulant","Poignée","Serrure","Crémone","Joint","Appui / seuil","Pose","Transport","Dépose ancienne menuiserie"];
+
+/* ---- Outils ---- */
+const NB="\u00a0"; // espace insécable : « 15 000 DA » ne se coupe pas en deux lignes dans WhatsApp
+const fmt=n=>String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+"DA";
+const num=v=>{const s=String(v==null?"":v).replace(/[\s\u00a0]/g,"").replace(",",".");return s===""?NaN:Number(s)}; // accepte 133,5 et 1 500
+const int1=v=>Math.max(1,parseInt(v,10)||1);
+const newId=()=>"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()};
+
+/* ---- Chargement + nettoyage des données enregistrées (mêmes clés que l'ancienne version) ---- */
+const ldArr=k=>{try{const v=JSON.parse(store.get(k));return Array.isArray(v)?v:[]}catch(e){return []}};
+const cleanCats=c=>(Array.isArray(c)?c:[]).map(Number).filter(i=>i>=0&&i<LIB&&Math.floor(i)===i);
+const cleanItemAcc=a=>(Array.isArray(a)?a:[]).filter(x=>x&&isFinite(+x.p)&&isFinite(+x.q)).map(x=>({n:String(x.n==null?"":x.n),p:+x.p,q:+x.q}));
+const cleanItem=x=>({n:String(x.n||""),m:String(x.m||""),d:String(x.d||""),g:String(x.g||""),q:+x.q,u:+x.u,acc:cleanItemAcc(x.acc),wn:x.wn?String(x.wn):""});
+function cleanAccList(list){
+ const seen={},out=[];
+ list.forEach(a=>{
+  if(!a||!String(a.n==null?"":a.n).trim()||!isFinite(+a.p))return;
+  let id=String(a.id||newId());while(seen[id])id=newId();seen[id]=1;
+  out.push({id:id,n:String(a.n).trim(),p:+a.p,c:cleanCats(a.c)});
+ });
+ return out;
+}
+let items=ldArr("dv").filter(x=>x&&typeof x==="object"&&isFinite(+x.u)&&isFinite(+x.q)&&+x.q>0).map(cleanItem);
+let acc=cleanAccList(ldArr("dva"));
+let vi=0,cur=null,sel={},edId=null,acCats=[];
+
+const accTot=x=>x.acc.reduce((s,a)=>s+a.p*a.q,0);
+const lineTot=x=>x.u*x.q+accTot(x);
+const total=()=>items.reduce((s,x)=>s+lineTot(x),0);
+const save=()=>{store.set("dv",JSON.stringify(items));store.set("dva",JSON.stringify(acc));store.set("dvc",$("#cl").value);store.set("dvt",$("#tel").value);store.set("dvr",$("#ro").checked?"1":"");store.set("dvs",$("#sr").checked?"1":"")};
+
+/* ---- Messages courts ---- */
+const timers={};
+function note(m,target){target=target||"#fb";const el=$(target);el.textContent=m;clearTimeout(timers[target]);timers[target]=setTimeout(()=>{el.textContent=""},3000)}
+
+/* ---- Fenêtre intégrée (remplace confirm/alert/prompt) ---- */
+function ask(msg,o){
+ o=o||{};
+ return new Promise(res=>{
+  const d=$("#dlg"),t=$("#dt"),ok=$("#dok"),no=$("#dno"),hasT=o.text!=null;
+  $("#dm").textContent=msg;
+  t.hidden=!hasT;t.value=hasT?o.text:"";t.readOnly=!!o.ro;
+  ok.textContent=o.ok||"OK";ok.className="btn"+(o.danger?" danger":"");
+  no.textContent=o.no||"Annuler";no.hidden=o.no===false;
+  d.hidden=false;
+  const done=v=>{d.hidden=true;ok.onclick=no.onclick=null;res(v)};
+  ok.onclick=()=>done(hasT?t.value:true);
+  no.onclick=()=>done(hasT?null:false);
+  setTimeout(()=>{if(hasT){t.focus();if(o.ro)t.select()}else ok.focus()},50);
+ });
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg").hidden)($("#dno").hidden?$("#dok"):$("#dno")).click()});
+
+/* ---- Copie : presse-papiers, puis méthode ancienne, puis copie manuelle ---- */
+function legacyCopy(t){
+ const a=document.createElement("textarea");a.value=t;
+ a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+ document.body.appendChild(a);a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ a.parentNode.removeChild(a);return ok;
+}
+async function copy(t,okMsg,target){
+ let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+ if(!ok)ok=legacyCopy(t);
+ if(ok)note(okMsg,target);
+ else ask("Copie automatique impossible ici.\nSélectionnez le texte ci-dessous et copiez-le :",{text:t,ro:true,ok:"Fermer",no:false});
+}
+
+/* ---- Numéro WhatsApp (format algérien accepté : 0550 12 34 56, +213 550…, 00213…) ---- */
+function phone(){
+ let d=$("#tel").value.replace(/\D/g,"");
+ if(!d)return "";
+ if(d.slice(0,2)==="00")d=d.slice(2);
+ d=d.replace(/^2130/,"213");
+ if(d[0]==="0")d=d.length===10?"213"+d.slice(1):"";
+ else if(d.length===9&&/^[567]/.test(d))d="213"+d;
+ return d.length>=8&&d.length<=15?d:"";
+}
+function telHint(){
+ const raw=$("#tel").value.trim(),p=phone(),h=$("#th");
+ h.textContent=raw?(p?"Envoi direct au +"+p:"Numéro non reconnu — exemple : 0550 12 34 56"):"Vide : vous choisirez le contact dans WhatsApp.";
+ h.className="hint"+(raw&&!p?" bad":"");
+}
+
+/* ---- Formulaire « Nouvel article » ---- */
+D.cats.forEach((c,i)=>$("#cat").add(new Option(c.n,i)));
+$("#cat").add(new Option("ACCESSOIRES & SERVICES (seuls)",LIB));
+D.verres.forEach((v,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="chip"+(i?"":" on");b.textContent=v;b.setAttribute("aria-pressed",i?"false":"true");
+ b.onclick=()=>{vi=i;Array.from($("#ch").children).forEach((x,j)=>{x.classList.toggle("on",j===i);x.setAttribute("aria-pressed",j===i?"true":"false")});calc()};
+ $("#ch").appendChild(b);
+});
+
+function fillDes(){const ci=+$("#cat").value;$("#des").innerHTML="";D.rows.filter(r=>r.c===ci).forEach(r=>$("#des").add(new Option(r.m+" — "+fmt(r.p[0]),r.m)))}
+function fillLib(){
+ const v=$("#al").value;$("#al").innerHTML="";
+ acc.forEach(a=>$("#al").add(new Option(a.n+" — "+fmt(a.p),a.id)));
+ $("#al").add(new Option("Autre (saisie libre)…","_"));
+ if(Array.from($("#al").options).some(o=>o.value===v))$("#al").value=v;
+}
+const accFor=ci=>acc.filter(a=>!a.c.length||a.c.indexOf(ci)>=0);
+
+function drawAcc(){
+ const ci=+$("#cat").value,q=int1($("#q").value),L=ci===LIB?[]:accFor(ci);
+ $("#bacc").hidden=!L.length;
+ $("#accl").innerHTML=L.map(a=>{
+  const s=sel[a.id]||{},id=esc(a.id);
+  return '<div class="ac"><input type="checkbox" aria-label="'+esc(a.n)+'" data-a="'+id+'"'+(s.on?" checked":"")+'><div class="n">'+esc(a.n)+'<small>'+fmt(a.p)+' / pièce</small></div><input class="aq" type="number" inputmode="numeric" min="1" aria-label="Quantité '+esc(a.n)+'" data-q="'+id+'" value="'+(s.lk===false?s.q:q)+'"></div>';
+ }).join("");
+}
+$("#accl").addEventListener("change",e=>{const id=e.target.dataset.a;if(id){const s=sel[id]||(sel[id]={});s.on=e.target.checked;calc()}});
+$("#accl").addEventListener("input",e=>{
+ const id=e.target.dataset.q;if(!id)return;
+ const s=sel[id]||(sel[id]={});s.q=int1(e.target.value);s.lk=false;
+ if(!s.on){s.on=true;const cb=e.target.parentNode.querySelector("input[type=checkbox]");if(cb)cb.checked=true} // saisir une quantité coche l'accessoire
+ calc(true);
+});
+
+function calc(keepAcc){
+ const ci=+$("#cat").value,lib=ci===LIB,c=lib?{n:"",mode:"L",v:false}:(D.cats[ci]||D.cats[0]);
+ let row=null,msg="",warn="",w=0,h=0,u=null,name="",m="";
+ const sr=!lib&&!!c.sr&&$("#sr").checked; // « Sans rideau » seulement pour les catégories avec rideau
+ $("#bm").hidden=c.mode!=="M";$("#ba").hidden=c.mode!=="A";$("#bl").hidden=!lib;$("#bv").hidden=!c.v;$("#bsr").hidden=lib||!c.sr;
+ const q=int1($("#q").value);
+ if(c.mode==="M"){
+  w=num($("#w").value);h=num($("#h").value);
+  if(!(w>0&&h>0))msg="Saisir hauteur et largeur";
+  else{
+   // Règle de tarif d'origine (inchangée) : plus petite mesure dont H+L >= H+L saisis
+   let bs=0,bd=0;
+   D.rows.forEach(x=>{
+    if(x.c!==ci||x.w+x.h<w+h)return;
+    const sm=x.w+x.h,d=Math.min(Math.abs(x.w-w)+Math.abs(x.h-h),Math.abs(x.w-h)+Math.abs(x.h-w));
+    if(!row||sm<bs||(sm===bs&&d<bd)){row=x;bs=sm;bd=d}
+   });
+   if(!row)msg="Hors tarif : mesure trop grande";
+   else if(!((row.w>=w&&row.h>=h)||(row.w>=h&&row.h>=w)))warn="⚠ Une dimension dépasse "+row.m+" — à vérifier";
+  }
+ }else if(c.mode==="A"){row=D.rows.find(x=>x.c===ci&&x.m===$("#des").value)||null;if(!row)msg="Choisir l’article"}
+ if(row){
+  u=row.p[c.v?vi+1:0];m=row.m;name=c.n;
+  if(u==null){msg=(c.v?D.verres[vi]+" non disponible en "+row.m:"Prix non défini pour "+row.m);row=null}
+  else if(sr){u=Math.max(0,u-SANS_RIDEAU);name=c.sr}
+ }
+ if(lib){
+  const id=$("#al").value;$("#blf").hidden=id!=="_";
+  if(id==="_"){name=$("#ln").value.trim();u=num($("#lp").value);if(!name)msg="Saisir la désignation";else if(!(u>=0))msg="Saisir le prix";else row=1}
+  else{const a=acc.find(x=>x.id===id);if(a){name=a.n;u=a.p;row=1}else msg="Choisir l’accessoire"}
+ }
+ if(!keepAcc)drawAcc();
+ const ac=lib?[]:accFor(ci).filter(a=>sel[a.id]&&sel[a.id].on).map(a=>({n:a.n,p:+a.p,q:sel[a.id].lk===false?sel[a.id].q:q}));
+ cur=row?{n:name,m:lib?"":m,d:c.mode==="M"?h+"×"+w:"",g:c.v?D.verres[vi]:"",q:q,u:+u,acc:ac,wn:warn}:null;
+ const at=cur?accTot(cur):0;
+ $("#rm").textContent=cur?[c.mode==="M"?"Mesure retenue : "+m:"",sr?"sans rideau −"+fmt(SANS_RIDEAU):"",q>1?fmt(u)+" × "+q:"",at?"accessoires "+fmt(at):""].filter(Boolean).join("  ·  "):"";
+ $("#rw").textContent=cur?warn:"";
+ $("#rp").innerHTML=cur?fmt(lineTot(cur)):'<span class="e" style="font-size:16px">'+esc(msg||"—")+"</span>";
+ $("#add").disabled=!cur;
+}
+
+/* ---- Liste du devis ---- */
+function draw(){
+ $("#lst").innerHTML=items.length?items.map((x,i)=>{
+  const sub=[(x.d?x.d+" → ":"")+x.m,x.g].filter(Boolean).join(" · ");
+  return '<div class="it"><div class="t"><b style="white-space:normal">'+esc(x.n)+'</b><small>'+(sub?esc(sub)+"<br>":"")+esc(x.q)+" × "+fmt(x.u)
+   +x.acc.map(a=>"<br>+ "+esc(a.n)+" : "+esc(a.q)+" × "+fmt(a.p)).join("")
+   +(x.wn?'<span class="w">'+esc(x.wn)+'</span>':"")
+   +'</small></div><b>'+fmt(lineTot(x))+'</b><button type="button" class="x" data-i="'+i+'" aria-label="Supprimer">✕</button></div>';
+ }).join(""):'<div class="emp">Aucun article pour le moment</div>';
+ $("#tt").textContent=fmt(total());
+ save();updWa();
+}
+
+/* ---- Texte du devis (gras WhatsApp avec *…*) ---- */
+function txt(){
+ const c=$("#cl").value.trim(),L=["*DEVIS EUROLUXE*"];
+ if(c)L.push("Client : "+c);
+ L.push("Date : "+today(),"");
+ items.forEach((x,i)=>{
+  let t=(i+1)+") "+x.n;const dim=x.d||x.m;
+  if(dim)t+=" "+dim;
+  if($("#ro").checked&&x.d&&x.m)t+=" ("+x.m+")";
+  if(x.g)t+=" - "+x.g;
+  L.push(t,"   "+x.q+" × "+fmt(x.u)+" = "+fmt(x.u*x.q));
+  x.acc.forEach(a=>L.push("   + "+a.n+" : "+a.q+" × "+fmt(a.p)+" = "+fmt(a.p*a.q)));
+  if(x.acc.length)L.push("   Sous-total : "+fmt(lineTot(x)));
+ });
+ L.push("","*TOTAL : "+fmt(total())+"*");
+ return L.join("\n");
+}
+
+/* ---- Bouton WhatsApp : simple lien wa.me (marche sur téléphone, PC et dans WhatsApp) ---- */
+const wa=$("#wa");
+const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+const touch=!!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
+if(inFrame||!touch){wa.target="_blank";wa.rel="noopener"} // sur PC : nouvel onglet pour ne pas quitter le devis
+function updWa(){wa.href="https://wa.me/"+phone()+"?text="+encodeURIComponent(txt())}
+wa.addEventListener("click",e=>{
+ if(!items.length){e.preventDefault();return note("Ajoutez d’abord un article")}
+ if($("#tel").value.trim()&&!phone()){e.preventDefault();$("#tel").focus();return note("Numéro WhatsApp non reconnu")}
+ updWa();
+});
+
+/* ---- Événements ---- */
+$("#cat").addEventListener("change",()=>{sel={};fillDes();calc()});
+$("#sr").addEventListener("change",()=>{save();calc()});
+["#w","#h","#q","#ln","#lp"].forEach(s=>$(s).addEventListener("input",()=>calc()));
+["#des","#al"].forEach(s=>$(s).addEventListener("change",()=>calc()));
+$("#mn").onclick=()=>{$("#q").value=Math.max(1,int1($("#q").value)-1);calc()};
+$("#pl").onclick=()=>{$("#q").value=int1($("#q").value)+1;calc()};
+$("#add").onclick=()=>{
+ if(!cur)return;
+ items.push(cur);draw();
+ ["#w","#h","#ln","#lp"].forEach(s=>{$(s).value=""});$("#q").value=1;sel={};calc();
+ note("Article ajouté ✓  Total : "+fmt(total()),"#nf");
+};
+$("#lst").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-i]");if(!b)return;
+ const i=+b.dataset.i,x=items[i];if(!x)return;
+ if(await ask("Supprimer cet article ?\n"+x.n+(x.d||x.m?" "+(x.d||x.m):""),{ok:"Supprimer",danger:true})){items.splice(i,1);draw()}
+});
+$("#cl").addEventListener("input",()=>{save();updWa()});
+$("#tel").addEventListener("input",()=>{telHint();save();updWa()});
+$("#ro").addEventListener("change",()=>{save();updWa()});
+$("#cl2").onclick=async()=>{
+ if(!items.length&&!$("#cl").value&&!$("#tel").value)return note("Le devis est déjà vide");
+ if(await ask("Vider le devis ?\nLes articles, le nom et le téléphone du client seront effacés.",{ok:"Vider",danger:true})){
+  items=[];$("#cl").value="";$("#tel").value="";telHint();draw();note("Devis vidé");
+ }
+};
+if(!navigator.share)$("#sh").hidden=true; // navigateur intégré de WhatsApp : pas de partage natif, on garde WhatsApp + Copier
+$("#sh").onclick=async()=>{
+ if(!items.length)return note("Devis vide");
+ try{await navigator.share({text:txt()});return}catch(e){if(e&&e.name==="AbortError")return}
+ copy(txt(),"Partage indisponible : devis copié ✓");
+};
+$("#cp").onclick=()=>{if(!items.length)return note("Devis vide");copy(txt(),"Copié ✓")};
+
+/* ---- Gestion des accessoires ---- */
+SUG.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip sm";b.textContent=s;b.onclick=()=>{$("#an").value=s;$("#ap").focus()};$("#sug").appendChild(b)});
+function drawCatChips(){
+ $("#acs").innerHTML="";
+ D.cats.forEach((c,i)=>{
+  const on=acCats.indexOf(i)>=0,b=document.createElement("button");
+  b.type="button";b.className="chip sm"+(on?" on":"");b.textContent=c.n;b.setAttribute("aria-pressed",on?"true":"false");
+  b.onclick=()=>{acCats=on?acCats.filter(x=>x!==i):acCats.concat(i);drawCatChips()};
+  $("#acs").appendChild(b);
+ });
+}
+function drawAccList(){
+ $("#aclst").innerHTML=acc.length?acc.map(a=>{
+  const cats=a.c.length?a.c.map(i=>D.cats[i]?D.cats[i].n:"?").join(", "):"Toutes les catégories";
+  return '<div class="it"><div class="t"><b style="white-space:normal">'+esc(a.n)+'</b><small>'+esc(cats)+'</small></div><b>'+fmt(a.p)+'</b><button type="button" class="ed" data-e="'+esc(a.id)+'" aria-label="Modifier">✎</button><button type="button" class="x" data-d="'+esc(a.id)+'" aria-label="Supprimer">✕</button></div>';
+ }).join(""):'<div class="emp">Aucun accessoire enregistré</div>';
+ fillLib();save();
+}
+function resetForm(){edId=null;acCats=[];$("#an").value="";$("#ap").value="";$("#acn").hidden=true;$("#asv").textContent="Enregistrer l’accessoire";drawCatChips()}
+$("#asv").onclick=()=>{
+ const n=$("#an").value.trim(),p=num($("#ap").value);
+ if(!n){$("#an").focus();return note("Saisir le nom de l’accessoire","#afb")}
+ if(!(p>=0)){$("#ap").focus();return note("Saisir le prix","#afb")}
+ const was=edId;
+ if(edId){const a=acc.find(x=>x.id===edId);if(a){a.n=n;a.p=p;a.c=acCats.slice()}}
+ else acc.push({id:newId(),n:n,p:p,c:acCats.slice()});
+ resetForm();drawAccList();calc();
+ note(was?"Accessoire modifié ✓":"Accessoire enregistré ✓","#afb");
+};
+$("#acn").onclick=resetForm;
+$("#aclst").addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const d=t.dataset.d,ed=t.dataset.e;
+ if(d){
+  const a=acc.find(x=>x.id===d);
+  if(a&&await ask("Supprimer cet accessoire ?\n"+a.n,{ok:"Supprimer",danger:true})){acc=acc.filter(x=>x.id!==d);delete sel[d];if(edId===d)resetForm();drawAccList();calc()}
+ }
+ if(ed){
+  const a=acc.find(x=>x.id===ed);
+  if(a){edId=a.id;$("#an").value=a.n;$("#ap").value=a.p;acCats=a.c.slice();$("#acn").hidden=false;$("#asv").textContent="Mettre à jour";drawCatChips();$("#an").scrollIntoView({block:"center"})}
+ }
+});
+$("#aex").onclick=()=>{if(!acc.length)return note("Liste vide","#afb");copy(JSON.stringify(acc),"Liste copiée ✓ Gardez-la dans WhatsApp ou Notes","#afb")};
+$("#aim").onclick=async()=>{
+ const t=await ask("Collez la liste exportée :",{text:"",ok:"Importer"});
+ if(t==null||!t.trim())return;
+ let v;try{v=JSON.parse(t)}catch(e){v=null}
+ if(!Array.isArray(v))return note("Texte invalide","#afb");
+ const ok=cleanAccList(v);
+ ok.forEach(a=>{const i=acc.findIndex(x=>x.id===a.id);if(i>=0)acc[i]=a;else acc.push(a)});
+ drawAccList();calc();note(ok.length+" accessoire(s) importé(s) ✓","#afb");
+};
+
+/* ---- Démarrage ---- */
+try{
+ $("#cl").value=store.get("dvc")||"";$("#tel").value=store.get("dvt")||"";$("#ro").checked=store.get("dvr")==="1";$("#sr").checked=store.get("dvs")==="1";
+ $("#srh").textContent="(−"+fmt(SANS_RIDEAU)+" / pièce)";
+ drawCatChips();fillDes();drawAccList();telHint();calc();draw();
+}catch(e){showErr(e&&e.message||"démarrage")}
+
+/* ---- Hors ligne (seulement sur un vrai site https, ex. GitHub Pages) ---- */
+if(location.protocol==="https:"&&!inFrame&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+})();
+</script></body></html>
